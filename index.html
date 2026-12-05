@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Du Jato Vidraçaria | Jateamento em Vidros com Alta Precisão</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #0b192c;
+            --accent: #0284c7;
+            --accent-hover: #0369a1;
+            --wpp: #25d366;
+            --text-main: #1e293b;
+            --text-muted: #475569;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        html, body {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        /* Fundo leve com transição suave */
+        body {
+            color: var(--text-main);
+            background: linear-gradient(-45deg, #dcf2f8, #eaf6fa, #cbebf5, #f5fbfe);
+            background-size: 400% 400%;
+            animation: liveGlassBackground 20s ease infinite;
+            line-height: 1.6;
+            overflow: hidden; 
+            height: 100vh;
+            height: 100dvh;
+        }
+
+        @keyframes liveGlassBackground {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        body.loaded {
+            overflow-y: auto;
+            overflow-x: hidden;
+            height: auto;
+        }
+
+        /* =========================================
+           SPLASH SCREEN - ANIMAÇÃO CENTRALIZADA
+           ========================================= */
+        #splash-screen {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            background: #0b192c;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+            z-index: 9999;
+            animation: fadeOutSplash 0.5s ease 5s forwards;
+        }
+
+        .scene-wrapper {
+            width: 100%;
+            max-width: 720px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .sandblast-svg {
+            width: 100%;
+            height: auto;
+            max-height: 58vh;
+            overflow: visible;
+        }
+
+        .arm-gun-group {
+            transform-origin: 305px 155px;
+            animation: sprayMotion 4s ease-in-out forwards;
+        }
+
+        .sand-stream {
+            opacity: 0;
+            animation: streamPulse 4s ease-in-out forwards;
+        }
+
+        .spark-particles {
+            opacity: 0;
+            animation: sparkFade 4s ease-in-out forwards;
+        }
+
+        .frosted-reveal-rect {
+            animation: revealFrost 3.6s cubic-bezier(0.25, 0.8, 0.25, 1) 0.4s forwards;
+        }
+
+        /* Visualização aprimorada e nítida para a legenda */
+        .splash-caption {
+            margin-top: 28px;
+            padding: 10px 26px;
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            border-radius: 50px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: clamp(13px, 3.2vw, 16px);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-align: center;
+            text-shadow: 0 2px 10px rgba(2, 132, 199, 0.6);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            animation: captionFade 1s ease 0.3s forwards;
+        }
+
+        @keyframes sprayMotion {
+            0% { transform: rotate(-12deg); }
+            25% { transform: rotate(5deg); }
+            50% { transform: rotate(-6deg); }
+            75% { transform: rotate(8deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        @keyframes streamPulse {
+            0% { opacity: 0; }
+            10% { opacity: 0.95; }
+            85% { opacity: 0.9; }
+            100% { opacity: 0; }
+        }
+
+        @keyframes sparkFade {
+            0%, 10% { opacity: 0; }
+            20%, 80% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+
+        @keyframes revealFrost {
+            0% { width: 0px; }
+            100% { width: 300px; }
+        }
+
+        @keyframes captionFade {
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeOutSplash {
+            to {
+                opacity: 0;
+                visibility: hidden;
+                pointer-events: none;
+            }
+        }
+
+        /* =========================================
+           ESTILOS DO SITE PRINCIPAL
+           ========================================= */
+        .container {
+            width: 100%;
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.94);
+            border-bottom: 1px solid #e2e8f0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 72px;
+            gap: 12px;
+        }
+
+        .logo {
+            font-size: clamp(19px, 4vw, 22px);
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+            white-space: nowrap;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 15px;
+            transition: color 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, rgba(11, 25, 44, 0.88), rgba(14, 116, 144, 0.78)), url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1920&q=85') no-repeat center center/cover;
+            min-height: 92vh;
+            min-height: 92dvh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 100px 0 40px;
+        }
+
+        .hero-content {
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: clamp(28px, 5vw, 44px);
+            margin-bottom: 18px;
+            font-weight: 700;
+            letter-spacing: -0.8px;
+            line-height: 1.18;
+        }
+
+        .hero p {
+            font-size: clamp(15px, 2.5vw, 18px);
+            margin-bottom: 32px;
+            color: #e0f2fe;
+            font-weight: 400;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+            padding: 14px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: background 0.2s ease, transform 0.2s ease;
+            box-shadow: 0 4px 16px rgba(2, 132, 199, 0.35);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        .section {
+            padding: 88px 0;
+        }
+
+        .features {
+            background: rgba(255, 255, 255, 0.75);
+            padding: 64px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 24px;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 24px 20px;
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: 18px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        }
+
+        .feature-item i {
+            font-size: 32px;
+            color: var(--accent);
+            margin-bottom: 14px;
+        }
+
+        .feature-item h4 {
+            font-size: 18px;
+            color: var(--primary);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .feature-item p {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .section-title {
+            font-size: clamp(26px, 4vw, 34px);
+            color: var(--primary);
+            margin-bottom: 18px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            line-height: 1.22;
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            font-size: 16px;
+        }
+
+        .about-img {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        .about-img img {
+            width: 100%;
+            height: 360px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .services-section {
+            background: rgba(255, 255, 255, 0.6);
+            border-top: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .services-header {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 44px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .service-card {
+            background: #ffffff;
+            padding: 36px 28px;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+        }
+
+        .service-card i {
+            font-size: 34px;
+            color: var(--accent);
+            margin-bottom: 18px;
+        }
+
+        .service-card h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 15px;
+        }
+
+        .gallery-header {
+            text-align: center;
+            margin-bottom: 44px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 270px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+            background: #e2e8f0;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.04);
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            right: 12px;
+            background: rgba(255, 255, 255, 0.94);
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--wpp);
+            color: white;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.45);
+            z-index: 1000;
+            transition: transform 0.2s ease;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.08);
+        }
+
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 50px 0 24px;
+            text-align: center;
+        }
+
+        .footer-content h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .footer-content p {
+            color: #bae6fd;
+            font-size: 15px;
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 20px;
+            color: #7dd3fc;
+            font-size: 13px;
+            margin-top: 32px;
+        }
+
+        /* =========================================
+           ADAPTAÇÃO PARA TABLETS E CELULARES
+           ========================================= */
+        @media (max-width: 820px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+            .about-img img {
+                height: 280px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 0 16px;
+            }
+            .nav {
+                height: 64px;
+            }
+            .nav-links {
+                gap: 12px;
+            }
+            .nav-links a {
+                font-size: 13px;
+            }
+            .hero {
+                min-height: 85dvh;
+                padding-top: 84px;
+            }
+            .btn-primary {
+                width: 100%;
+                max-width: 320px;
+                padding: 14px 20px;
+                font-size: 15px;
+            }
+            .section {
+                padding: 60px 0;
+            }
+            .features {
+                padding: 48px 0;
+            }
+            .services-grid,
+            .gallery-grid,
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            .service-card {
+                padding: 28px 22px;
+            }
+            .gallery-item {
+                height: 230px;
+            }
+            .whatsapp-float {
+                width: 54px;
+                height: 54px;
+                font-size: 28px;
+                bottom: 16px;
+                right: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <script>
+        if ('scrollRestoration' in history) {
+            history.scrollRestoration = 'manual';
+        }
+        window.scrollTo(0, 0);
+    </script>
+
+    <!-- ANIMAÇÃO DE ABERTURA COM LEGENDA DE ALTA VISUALIZAÇÃO -->
+    <div id="splash-screen">
+        <div class="scene-wrapper">
+            <svg class="sandblast-svg" viewBox="0 0 700 320" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="glassClear" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.12" />
+                        <stop offset="50%" stop-color="#ffffff" stop-opacity="0.05" />
+                        <stop offset="100%" stop-color="#0284c7" stop-opacity="0.18" />
+                    </linearGradient>
+
+                    <linearGradient id="frostedGlass" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#f1f5f9" stop-opacity="0.92" />
+                        <stop offset="50%" stop-color="#cbd5e1" stop-opacity="0.88" />
+                        <stop offset="100%" stop-color="#e2e8f0" stop-opacity="0.95" />
+                    </linearGradient>
+
+                    <linearGradient id="sprayGrad" x1="0%" y1="50%" x2="100%" y2="50%">
+                        <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.95" />
+                        <stop offset="40%" stop-color="#bae6fd" stop-opacity="0.55" />
+                        <stop offset="100%" stop-color="#ffffff" stop-opacity="0.05" />
+                    </linearGradient>
+
+                    <linearGradient id="suitGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#334155" />
+                        <stop offset="100%" stop-color="#1e293b" />
+                    </linearGradient>
+
+                    <linearGradient id="helmetGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#0284c7" />
+                        <stop offset="100%" stop-color="#0369a1" />
+                    </linearGradient>
+
+                    <clipPath id="frostMask">
+                        <rect class="frosted-reveal-rect" x="250" y="55" width="0" height="210" rx="12" />
+                    </clipPath>
+                </defs>
+
+                <ellipse cx="350" cy="285" rx="260" ry="12" fill="rgba(0,0,0,0.45)" />
+
+                <rect x="250" y="55" width="300" height="210" rx="12" fill="url(#glassClear)" stroke="#38bdf8" stroke-width="1.5" stroke-opacity="0.5" />
+                <polygon points="270,55 320,55 260,265 250,265 250,125" fill="#ffffff" opacity="0.08" />
+
+                <g clip-path="url(#frostMask)">
+                    <rect x="250" y="55" width="300" height="210" rx="12" fill="url(#frostedGlass)" />
+                    <rect x="264" y="69" width="272" height="182" rx="8" fill="none" stroke="#0f172a" stroke-width="1.5" stroke-opacity="0.2" />
+                    
+                    <text x="400" y="152" text-anchor="middle" font-size="34" font-weight="700" fill="#0f172a" letter-spacing="-1">
+                        Du <tspan fill="#0284c7">Jato</tspan>
+                    </text>
+                    <text x="400" y="178" text-anchor="middle" font-size="12" font-weight="600" fill="#475569" letter-spacing="3">
+                        VIDRAÇARIA
+                    </text>
+                    <line x1="320" y1="192" x2="480" y2="192" stroke="#0284c7" stroke-width="2" stroke-linecap="round" />
+                </g>
+
+                <g class="worker-body" transform="translate(0, 0)">
+                    <path d="M 120 280 C 150 280, 180 230, 230 185" fill="none" stroke="#0f172a" stroke-width="7" stroke-linecap="round" />
+                    <path d="M 120 280 C 150 280, 180 230, 230 185" fill="none" stroke="#334155" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 4" />
+
+                    <path d="M 177 200 L 170 275 L 191 275 L 197 210 Z" fill="#1e293b" />
+                    <path d="M 200 205 L 207 275 L 227 275 L 219 200 Z" fill="#0f172a" />
+                    <path d="M 167 273 L 197 273 L 200 283 L 167 283 Z" rx="3" fill="#090d16" />
+                    <path d="M 205 273 L 235 273 L 238 283 L 205 283 Z" rx="3" fill="#090d16" />
+
+                    <path d="M 169 128 C 169 118, 223 118, 223 128 L 227 206 L 169 206 Z" fill="url(#suitGrad)" />
+                    <rect x="170" y="172" width="56" height="6" fill="#38bdf8" opacity="0.85" />
+                    <rect x="170" y="182" width="56" height="3" fill="#e2e8f0" opacity="0.6" />
+
+                    <g transform="translate(197, 92)">
+                        <path d="M -22 15 C -24 -18, 24 -18, 22 15 L 25 32 L -25 32 Z" fill="url(#helmetGrad)" />
+                        <rect x="-2" y="-6" width="26" height="18" rx="5" fill="#0f172a" stroke="#bae6fd" stroke-width="1.5" />
+                        <line x1="3" y1="-2" x2="18" y2="-2" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.6" />
+                        <path d="M -20 -6 C -15 -22, 18 -22, 22 -6 Z" fill="#0284c7" />
+                    </g>
+
+                    <g class="arm-gun-group">
+                        <path d="M 200 138 L 250 158 L 245 172 L 193 152 Z" fill="#334155" />
+                        <rect x="243" y="154" width="22" height="16" rx="6" fill="#0284c7" />
+                        
+                        <g transform="translate(259, 148)">
+                            <rect x="0" y="4" width="32" height="10" rx="2" fill="#94a3b8" />
+                            <path d="M 4 14 L 0 28 L 10 28 L 13 14 Z" fill="#475569" />
+                            <polygon points="32,6 52,7.5 52,10.5 32,12" fill="#e2e8f0" />
+                            <polygon class="sand-stream" points="52,8 190,-35 190,55 52,10" fill="url(#sprayGrad)" />
+                            
+                            <g class="spark-particles" fill="#e0f2fe">
+                                <circle cx="85" cy="4" r="1.5" />
+                                <circle cx="110" cy="14" r="2" />
+                                <circle cx="135" cy="-4" r="1.5" />
+                                <circle cx="160" cy="18" r="2.2" />
+                                <circle cx="175" cy="-12" r="1.8" />
+                                <circle cx="185" cy="8" r="2.5" />
+                            </g>
+                        </g>
+                    </g>
+                </g>
+            </svg>
+        </div>
+        <div class="splash-caption">Jateamento de Alta Precisão...</div>
+    </div>
+
+    <!-- CONTEÚDO PRINCIPAL DO SITE -->
+    <header>
+        <div class="container nav">
+            <div class="logo">Du <span>Jato</span></div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#sobre">Sobre Nós</a></li>
+                <li><a href="#servicos">Serviços</a></li>
+                <li><a href="#galeria">Projetos</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section id="inicio" class="hero">
+        <div class="container hero-content">
+            <h1>Arte, Privacidade e Sofisticação em Jateamento de Vidros</h1>
+            <p>Transformamos vidros comuns em peças exclusivas para banheiros, residências, comércios e projetos arquitetônicos de alto padrão.</p>
+            <a href="https://wa.me/5511954645673?text=Olá,%20gostaria%20de%20solicitar%20um%20orçamento%20de%20jateamento!" target="_blank" class="btn-primary">
+                Solicitar Orçamento
+            </a>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container features-grid">
+            <div class="feature-item">
+                <i class="fas fa-gem"></i>
+                <h4>Acabamento Premium</h4>
+                <p>Jateamento uniforme, durável e de altíssima definição.</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-shield-alt"></i>
+                <h4>Privacidade com Luz</h4>
+                <p>Isolamento visual sem perder a claridade natural do ambiente.</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-pencil-ruler"></i>
+                <h4>Projetos Sob Medida</h4>
+                <p>Logos, desenhos e padronizações exclusivas para sua marca ou lar.</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-bolt"></i>
+                <h4>Atendimento Ágil</h4>
+                <p>Orçamentos rápidos e atendimento direto pelo nosso canal.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="sobre" class="section">
+        <div class="container about-grid">
+            <div class="about-text">
+                <h2 class="section-title">Especialistas em Jateamento de Alta Precisão</h2>
+                <p>A <strong>Du Jato Vidraçaria</strong> une técnica artesanal e tecnologia para entregar resultados impecáveis em cada projeto.</p>
+                <p>Seja para trazer mais privacidade ao box do banheiro, personalizar portas e divisórias de escritórios com a sua logomarca ou criar detalhes arquitetônicos decorativos, estamos prontos para atender você com excelência.</p>
+                <a href="https://wa.me/5511954645673?text=Olá,%20quero%20conversar%20sobre%20um%20projeto%20em%20vidro." target="_blank" class="btn-primary" style="margin-top: 15px;">
+                    Falar com Especialista
+                </a>
+            </div>
+            <div class="about-img">
+                <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=900&q=85" alt="Banheiro Moderno com Vidro Jateado">
+            </div>
+        </div>
+    </section>
+
+    <section id="servicos" class="section services-section">
+        <div class="container">
+            <div class="services-header">
+                <h2 class="section-title">Nossas Soluções</h2>
+                <p style="color: var(--text-muted);">Trabalhos executados com rigor técnico para garantir sofisticação ao seu espaço.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fas fa-door-closed"></i>
+                    <h3>Box para Banheiro</h3>
+                    <p>Faixas jateadas, desenhos geométricos e texturas que oferecem total privacidade e elegância ao seu ambiente de banho.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-building"></i>
+                    <h3>Identidade Corporativa</h3>
+                    <p>Aplicação de logotipos e monogramas em fachadas, portas de vidro e divisórias de escritórios e consultórios.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-palette"></i>
+                    <h3>Projetos Personalizados</h3>
+                    <p>Criações exclusivas sob medida para arquitetos, designers de interiores e clientes exigentes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="galeria" class="section">
+        <div class="container">
+            <div class="gallery-header">
+                <h2 class="section-title">Galeria de Projetos</h2>
+                <p style="color: var(--text-muted);">Acabamento fosco e translúcido em banheiros, residências e empresas.</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=700&q=85" alt="Box de Banheiro com Vidro Jateado Fosco">
+                    <div class="gallery-caption">Box de Banheiro • Vidro Jateado</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=700&q=85" alt="Banheiro Sofisticado com Divisória Jateada">
+                    <div class="gallery-caption">Banheiro • Privacidade com Luz</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1497215842964-222b430dc094?auto=format&fit=crop&w=700&q=85" alt="Divisória Corporativa em Vidro Jateado">
+                    <div class="gallery-caption">Divisória Corporativa • Acabamento Fosco</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=700&q=85" alt="Porta de Correr em Vidro Jateado">
+                    <div class="gallery-caption">Porta Deslizante • Vidro Translúcido</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <a href="https://wa.me/5511954645673?text=Olá,%20vim%20pelo%20site%20e%20gostaria%20de%20um%20orçamento!" target="_blank" class="whatsapp-float" title="Fale conosco no WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <footer>
+        <div class="container footer-content">
+            <h3>Du Jato Vidraçaria</h3>
+            <p>Especialistas em jateamento em vidros residenciais e corporativos.</p>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 Du Jato Vidraçaria. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Script de controle de topo e liberação de rolagem -->
+    <script>
+        window.onload = function() {
+            window.scrollTo(0, 0);
+        };
+
+        setTimeout(function() {
+            document.body.classList.add('loaded');
+        }, 5000);
+    </script>
+
+</body>
+</html>
